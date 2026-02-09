@@ -12,7 +12,6 @@
       justify-content: center;
       align-items: center;
       font-family: Arial, sans-serif;
-      text-align: center;
       overflow: hidden;
     }
 
@@ -21,99 +20,97 @@
       padding: 40px;
       border-radius: 20px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-      max-width: 420px;
+      text-align: center;
       position: relative;
+      width: 90%;
+      max-width: 450px;
     }
 
     h1 {
       color: #ff4d6d;
     }
 
-    p {
-      font-size: 18px;
-    }
-
     button {
       border: none;
-      padding: 15px 25px;
-      font-size: 18px;
       border-radius: 12px;
       cursor: pointer;
       transition: all 0.3s ease;
-      margin: 10px;
+      position: absolute;
     }
 
     #yesBtn {
       background-color: #ff4d6d;
       color: white;
-      font-size: 22px;
+      font-size: 24px;
+      padding: 18px 30px;
+      position: relative;
+      margin-top: 20px;
     }
 
-    #noBtn {
+    .noBtn {
       background-color: #ddd;
       color: #333;
-      position: absolute;
-    }
-
-    #phrase {
-      font-size: 14px;
-      color: #777;
-      margin-top: 10px;
-      min-height: 20px;
+      font-size: 18px;
+      padding: 14px 22px;
     }
   </style>
 </head>
 <body>
 
-  <div class="card">
+  <div class="card" id="card">
     <h1>💍 Esposita 💍</h1>
-
-    <p>
-      Propuesta indecente,<br>
-       risas y amor eterno 😌
-    </p>
-
     <h2>¿Quieres ser mi San Valentín? 💘</h2>
 
-    <div>
-      <button id="yesBtn" onclick="sayYes()">Sí 💖</button>
-      <button id="noBtn" onmouseover="escapeNo()">No 🙄</button>
-    </div>
-
-    <div id="phrase"></div>
+    <button id="yesBtn" onclick="sayYes()">Sí 💖</button>
   </div>
 
   <script>
-    let size = 22;
+    const card = document.getElementById("card");
+    const yesBtn = document.getElementById("yesBtn");
 
-    const phrases = [
-      "¿Eso fue un no o un intento? 😏",
-      "Piénsalo bien, esposita 😌",
-      "No aceptamos negativas ❌",
-      "Ese botón no sirve 😎",
-      "Última oportunidad… mentira 😅",
-      "El sí te queda mejor 💖",
-      "Inténtalo otra vez 👀"
-    ];
+    let yesSize = 24;
+    let noScale = 1;
+    let noCount = 6;
 
-    function escapeNo() {
-      const noBtn = document.getElementById("noBtn");
-      const phrase = document.getElementById("phrase");
-      const yesBtn = document.getElementById("yesBtn");
+    // crear botones NO
+    for (let i = 0; i < noCount; i++) {
+      const noBtn = document.createElement("button");
+      noBtn.className = "noBtn";
+      noBtn.innerText = "No 🙄";
 
-      // mover botón NO
-      const x = Math.random() * (window.innerWidth - 100);
-      const y = Math.random() * (window.innerHeight - 100);
-      noBtn.style.left = x + "px";
-      noBtn.style.top = y + "px";
+      // posición random
+      noBtn.style.left = Math.random() * 80 + "%";
+      noBtn.style.top = Math.random() * 80 + "%";
 
-      // frase random
-      phrase.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+      noBtn.onclick = () => shrinkNo(noBtn);
+      card.appendChild(noBtn);
+    }
 
-      // crecer botón SÍ
-      size += 10;
-      yesBtn.style.fontSize = size + "px";
-      yesBtn.style.padding = (15 + size / 3) + "px";
+    function shrinkNo(btn) {
+      // reducir NO
+      noScale -= 0.15;
+      btn.style.transform = `scale(${noScale})`;
+
+      // crecer SÍ
+      yesSize += 12;
+      yesBtn.style.fontSize = yesSize + "px";
+      yesBtn.style.padding = (18 + yesSize / 4) + "px";
+
+      // eliminar NO si es muy pequeño
+      if (noScale <= 0.3) {
+        btn.remove();
+      }
+
+      // cuando el sí ya es gigante
+      if (yesSize > 120) {
+        yesBtn.style.position = "fixed";
+        yesBtn.style.top = "50%";
+        yesBtn.style.left = "50%";
+        yesBtn.style.transform = "translate(-50%, -50%)";
+        yesBtn.style.width = "90vw";
+        yesBtn.style.height = "80vh";
+        yesBtn.style.fontSize = "60px";
+      }
     }
 
     function sayYes() {
@@ -129,9 +126,9 @@
           padding:20px;
         ">
           <h1 style="color:#ff4d6d;">
-            😎💖 SABÍA QUE SÍ 💖😎<br><br>
+            💖 OBVIO QUE SÍ 💖<br><br>
             Feliz San Valentín, esposita 💍<br>
-            Te amo más que ayer y mucho menos que mañana 
+            Te amo más que ayer y mucho menos que mañana ❤️
           </h1>
         </div>
       `;
@@ -140,4 +137,7 @@
 
 </body>
 </html>
+
+</html>
+
 
