@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Esposita 💍</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      max-width: 420px;
+      position: relative;
+    }
+
+    h1 {
+      color: #ff4d6d;
+    }
+
+    p {
+      font-size: 18px;
+    }
+
+    button {
+      border: none;
+      padding: 15px 25px;
+      font-size: 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin: 10px;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+      font-size: 22px;
+    }
+
+    #noBtn {
+      background-color: #ddd;
+      color: #333;
+      position: absolute;
+    }
+
+    #phrase {
+      font-size: 14px;
+      color: #777;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>💍 Esposita 💍</h1>
+
+    <p>
+      Propuesta indecente,<br>
+       risas y amor eterno 😌
+    </p>
+
+    <h2>¿Quieres ser mi San Valentín? 💘</h2>
+
+    <div>
+      <button id="yesBtn" onclick="sayYes()">Sí 💖</button>
+      <button id="noBtn" onmouseover="escapeNo()">No 🙄</button>
+    </div>
+
+    <div id="phrase"></div>
+  </div>
+
+  <script>
+    let size = 22;
+
+    const phrases = [
+      "¿Eso fue un no o un intento? 😏",
+      "Piénsalo bien, esposita 😌",
+      "No aceptamos negativas ❌",
+      "Ese botón no sirve 😎",
+      "Última oportunidad… mentira 😅",
+      "El sí te queda mejor 💖",
+      "Inténtalo otra vez 👀"
+    ];
+
+    function escapeNo() {
+      const noBtn = document.getElementById("noBtn");
+      const phrase = document.getElementById("phrase");
+      const yesBtn = document.getElementById("yesBtn");
+
+      // mover botón NO
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 100);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      // frase random
+      phrase.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+
+      // crecer botón SÍ
+      size += 10;
+      yesBtn.style.fontSize = size + "px";
+      yesBtn.style.padding = (15 + size / 3) + "px";
+    }
+
+    function sayYes() {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+          font-family: Arial;
+          text-align:center;
+          padding:20px;
+        ">
+          <h1 style="color:#ff4d6d;">
+            😎💖 SABÍA QUE SÍ 💖😎<br><br>
+            Feliz San Valentín, esposita 💍<br>
+            Te amo más que ayer y mucho menos que mañana 
+          </h1>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
